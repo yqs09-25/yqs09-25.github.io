@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StockTrading-AGY — Pure-AI US Equity Quantitative Research</title>
+  <meta name="description" content="StockTrading-AGY is an automated Pure-AI US equity quantitative research deck, editorial video pipeline, and personal publishing tool for the @agy-stock YouTube channel." />
+  <style>
+    :root {
+      --paper: #F6F3EC;
+      --card: #FCFBF8;
+      --tint: #EFECE4;
+      --ink: #161B26;
+      --muted: #4B5563;
+      --rule: #D6D0C4;
+      --teal: #0F766E;
+      --teal-soft: #E0F2EF;
+      --ochre: #B45309;
+      --ochre-soft: #FEF3C7;
+      --navy: #1D3557;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    header {
+      background: var(--card);
+      border-top: 5px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      padding: 20px 24px;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .brand-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+    .seal {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 5px;
+      background: var(--ochre-soft);
+      color: var(--ochre);
+      border: 1.5px solid var(--ochre);
+    }
+    nav a {
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-left: 16px;
+    }
+    nav a:hover { text-decoration: underline; }
+    main {
+      padding: 32px 24px 48px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-top: 4px solid var(--teal);
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+    }
+    .card.ochre { border-top-color: var(--ochre); }
+    .card.navy { border-top-color: var(--navy); }
+    h2 {
+      margin-top: 0;
+      font-size: 1.2rem;
+      color: var(--ink);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .mini {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border-radius: 4px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 16px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid var(--navy);
+      color: var(--card);
+      background: var(--navy);
+    }
+    .btn.secondary {
+      background: var(--card);
+      color: var(--navy);
+    }
+    .muted { color: var(--muted); }
+    ul { padding-left: 20px; margin: 10px 0; }
+    li { margin-bottom: 6px; }
+    footer {
+      background: var(--ink);
+      color: #E2E8F0;
+      padding: 22px 24px;
+      font-size: 0.85rem;
+    }
+    footer a {
+      color: #FDE68A;
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap brand-row">
+      <div class="brand-left">
+        <h1>StockTrading-AGY</h1>
+        <span class="seal">PURE AI · 纯AI自动生成</span>
+      </div>
+      <nav aria-label="Primary">
+        <a href="./">Home</a>
+        <a href="./privacy/">Privacy Policy</a>
+        <a href="./terms/">Terms of Service</a>
+        <a href="https://www.youtube.com/@agy-stock" target="_blank" rel="noopener noreferrer">@agy-stock YouTube</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="card">
+        <span class="pill">APPLICATION HOMEPAGE · 官方网站</span>
+        <h2>StockTrading-AGY — Pure-AI US Stock Quantitative Research &amp; Publishing Automation</h2>
+        <p>
+          <strong>StockTrading-AGY</strong> is a personal, automated quantitative equity research pipeline built to generate daily institutional-style US market slides, educational video briefings, and structured public citations for the
+          <a href="https://www.youtube.com/@agy-stock" target="_blank" rel="noopener noreferrer">@agy-stock</a> YouTube channel.
+        </p>
+        <p class="muted">
+          <strong>StockTrading-AGY 量化投研</strong> 是一套面向美股与 ETF 的全自动纯 AI 量化投研与内容生成系统，结合公开行情、SEC EDGAR 一手监管申报及多维技术箱体模型自动生成社论风图表与双人科普视频，并发布至个人 YouTube 频道 <strong>@agy-stock</strong>。
+        </p>
+        <div class="btn-row">
+          <a class="btn" href="https://www.youtube.com/@agy-stock" target="_blank" rel="noopener noreferrer">Visit @agy-stock Channel</a>
+          <a class="btn secondary" href="https://www.youtube.com/@agy-stock/posts" target="_blank" rel="noopener noreferrer">Community Polls (每日投票)</a>
+          <a class="btn secondary" href="./privacy/">Privacy Policy</a>
+          <a class="btn secondary" href="./terms/">Terms of Service</a>
+        </div>
+      </section>
+
+      <div class="grid">
+        <div class="mini">
+          <span class="pill">WHAT IT DOES · 核心功能</span>
+          <h3>Automated Research &amp; Slides</h3>
+          <p class="muted">
+            Synthesizes public market OHLCV data, options implied volatility envelopes, forward consensus revisions, and primary SEC EDGAR 8-K/6-K filings into 1080p editorial slides and bilingual research videos.
+          </p>
+        </div>
+        <div class="mini">
+          <span class="pill">YOUTUBE API USAGE · 接口用途</span>
+          <h3>Channel Owner Publishing</h3>
+          <p class="muted">
+            Authorized strictly by the channel owner via Google OAuth 2.0 (PKCE) solely to upload generated research videos, custom thumbnails, chapter descriptions, and mandatory AI-generated disclosures (`containsSyntheticMedia`) to `@agy-stock`.
+          </p>
+        </div>
+        <div class="mini">
+          <span class="pill">COMMUNITY LOOP · 社区互动</span>
+          <h3>Viewer-Selected Sector Coverage</h3>
+          <p class="muted">
+            Viewers can vote in daily Community Polls and nominate US stock tickers or GICS sectors in comments to dynamically shape upcoming research episodes.
+          </p>
+        </div>
+      </div>
+
+      <section class="card ochre">
+        <h2>Pure-AI Disclosure &amp; Non-Advisory Notice · 纯 AI 与非投资建议声明</h2>
+        <ul>
+          <li><strong>100% AI-Generated Educational Content:</strong> Charts, scripts, slide decks, and synthesized audio on <strong>StockTrading-AGY</strong> are generated automatically using public financial datasets and are not reviewed by a licensed human financial advisor.</li>
+          <li><strong>Not Investment Advice (非投资建议):</strong> All quantitative metrics, valuation bands, and risk zones are provided strictly for technical analysis and educational exchange, and do not constitute investment advice or a solicitation to buy or sell any security.</li>
+          <li><strong>Audience Classification:</strong> Content is general adult financial education and is explicitly declared as <em>Not Made for Kids</em>.</li>
+        </ul>
+      </section>
+
+      <section class="card navy">
+        <h2>Legal &amp; Contact · 隐私与联系信息</h2>
+        <p>
+          Review how OAuth credentials are handled exclusively for personal channel automation:
+        </p>
+        <ul>
+          <li><a href="./privacy/">Privacy Policy (隐私政策)</a> — Data handling, YouTube Data API v3 scopes, and Google API Services Limited Use compliance.</li>
+          <li><a href="./terms/">Terms of Service (服务条款)</a> — Educational use disclaimer and YouTube Terms of Service compliance.</li>
+          <li>Support &amp; Developer Contact: <a href="mailto:yqs@outlook.com">yqs@outlook.com</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap brand-row">
+      <span>StockTrading-AGY · Personal Pure-AI Quantitative Research &amp; YouTube Publishing Tool (@agy-stock)</span>
+      <span>
+        <a href="./privacy/">Privacy Policy</a> ·
+        <a href="./terms/">Terms of Service</a> ·
+        <a href="mailto:yqs@outlook.com">Contact</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — StockTrading-AGY</title>
+  <style>
+    :root {
+      --paper: #F6F3EC;
+      --card: #FCFBF8;
+      --ink: #161B26;
+      --muted: #4B5563;
+      --rule: #D6D0C4;
+      --teal: #0F766E;
+      --navy: #1D3557;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+    header {
+      background: var(--card);
+      border-top: 5px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      padding: 18px 24px;
+    }
+    .wrap { max-width: 880px; margin: 0 auto; }
+    .top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    nav a {
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 600;
+      margin-left: 16px;
+      font-size: 0.92rem;
+    }
+    nav a:hover { text-decoration: underline; }
+    main { padding: 32px 24px 48px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-top: 4px solid var(--teal);
+      border-radius: 8px;
+      padding: 28px 32px;
+    }
+    h1 { margin: 0; font-size: 1.35rem; }
+    h2 { margin-top: 24px; font-size: 1.1rem; color: var(--navy); }
+    .muted { color: var(--muted); }
+    code {
+      background: #EFECE4;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    footer {
+      background: var(--ink);
+      color: #E2E8F0;
+      padding: 20px 24px;
+      font-size: 0.85rem;
+    }
+    footer a { color: #FDE68A; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <h1>StockTrading-AGY · Privacy Policy</h1>
+      <nav aria-label="Primary">
+        <a href="../">Home</a>
+        <a href="./">Privacy Policy</a>
+        <a href="../terms/">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <article class="card">
+        <p class="muted"><strong>Effective Date:</strong> November 30, 2026 · <strong>Application Name:</strong> StockTrading-AGY</p>
+
+        <h2>1. Overview &amp; Personal Automation Scope</h2>
+        <p>
+          <strong>StockTrading-AGY</strong> is a personal-use automation tool operated exclusively by the owner of the
+          <a href="https://www.youtube.com/@agy-stock" target="_blank" rel="noopener noreferrer">@agy-stock</a> YouTube channel.
+          It does not offer public user accounts, does not serve ads, and does not collect, track, rent, or sell personal data from third-party visitors or viewers.
+        </p>
+        <p class="muted">
+          <strong>隐私说明（中文摘要）：</strong>StockTrading-AGY 仅为频道所有者个人使用的本地自动化投研与视频发布工具，不对外开放注册、不追踪亦不收集或出售任何第三方用户数据。
+        </p>
+
+        <h2>2. Google &amp; YouTube API Data Accessed</h2>
+        <p>When authorized by the channel owner via Google OAuth 2.0 (RFC 8252 PKCE), StockTrading-AGY requests only the minimum scopes required for video publishing and compliance checks:</p>
+        <ul>
+          <li><code>https://www.googleapis.com/auth/youtube.upload</code> — Used solely to upload AI-generated educational research MP4 videos and custom thumbnails to the owner's channel.</li>
+          <li><code>https://www.googleapis.com/auth/youtube</code> — Used solely to verify channel upload eligibility (`longUploadsStatus`), apply video metadata (`containsSyntheticMedia`, `selfDeclaredMadeForKids`), and read back upload/compliance status.</li>
+        </ul>
+        <p>
+          StockTrading-AGY does <strong>not</strong> access Gmail, Google Drive, Google Contacts, Calendar, or any non-YouTube personal Google account data.
+        </p>
+
+        <h2>3. Local Storage, Security &amp; Retention</h2>
+        <p>
+          OAuth credentials and refresh tokens are stored exclusively on the owner's private local workstation with owner-only file permissions (<code>0600</code>). No tokens or user data are transmitted to external third-party servers, analytics services, or AI training pipelines. Access tokens remain stored locally only until revoked or deleted by the owner.
+        </p>
+
+        <h2>4. Google API Services User Data Policy (Limited Use)</h2>
+        <p>
+          StockTrading-AGY's use and transfer to any other app of information received from Google APIs strictly adhere to the
+          <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+          including the <strong>Limited Use requirements</strong>.
+          YouTube Data API interactions are also subject to the
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
+        </p>
+
+        <h2>5. Revoking Access &amp; Data Deletion</h2>
+        <p>
+          The channel owner can revoke StockTrading-AGY's access to Google/YouTube at any time from their
+          <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account Permissions</a> page,
+          and delete the local OAuth token file immediately to purge all stored credentials.
+        </p>
+
+        <h2>6. Contact Information</h2>
+        <p>
+          If you have any questions about this Privacy Policy, please contact the developer at
+          <a href="mailto:yqs@outlook.com">yqs@outlook.com</a>.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap top">
+      <span>StockTrading-AGY · Privacy Policy</span>
+      <span><a href="../">Back to Home</a> · <a href="../terms/">Terms of Service</a></span>
+    </div>
+  </footer>
+</body>
+</html>
