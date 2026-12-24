@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Prediction Lab · 预测市场公开实盘账本 | @agy-stock</title>
+<meta name="description" content="受美国 CFTC 监管的 Kalshi 事件合约真实账户全量公开账本：零误差对账、完整资金曲线、经典 NBA 分钟级回放与纪律复盘。非投资建议。" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg: #070b14;
+  --header: #0d1526;
+  --card: #101829;
+  --sub: #162238;
+  --plot: #0a101c;
+  --border: #243452;
+  --text: #f8fafc;
+  --sec: #cbd5e1;
+  --muted: #94a3b8;
+  --cyan: #22d3ee;
+  --cyan-soft: rgba(34, 211, 238, 0.12);
+  --green: #10b981;
+  --green-soft: rgba(16, 185, 129, 0.14);
+  --red: #f43f5e;
+  --red-soft: rgba(244, 63, 94, 0.14);
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.08), transparent 42%), var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  padding-bottom: 56px;
+}
+.topbar {
+  background: var(--header);
+  border-bottom: 1.5px solid rgba(34, 211, 238, 0.35);
+  padding: 14px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+.wrap { max-width: 1320px; margin: 0 auto; }
+.bar-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.brand { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.lab-pill {
+  background: var(--cyan); color: #070b14;
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em;
+  padding: 4px 10px; border-radius: 5px;
+}
+.brand h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+.status-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.8rem; }
+.chip {
+  padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--sub); color: var(--sec); white-space: nowrap;
+}
+.chip.ok { border-color: rgba(16,185,129,0.5); background: var(--green-soft); color: var(--green); font-weight: 600; }
+.chip.warn { border-color: rgba(245,158,11,0.5); background: var(--amber-soft); color: var(--amber); font-weight: 600; }
+.chip a { color: var(--cyan); text-decoration: none; font-weight: 600; }
+.chip a:hover { text-decoration: underline; }
+
+main { padding: 22px 18px 0; }
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.kpi {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px 18px; position: relative; overflow: hidden;
+}
+.kpi::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--cyan); }
+.kpi.green::before { background: var(--green); }
+.kpi.red::before { background: var(--red); }
+.kpi.amber::before { background: var(--amber); }
+.kpi-lbl { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+.kpi-val { font-size: 1.65rem; font-weight: 800; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+.kpi-sub { font-size: 0.78rem; color: var(--sec); }
+.pos { color: var(--green); font-weight: 600; }
+.neg { color: var(--red); font-weight: 600; }
+.cyn { color: var(--cyan); font-weight: 600; }
+.amb { color: var(--amber); font-weight: 600; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+.tab-btn {
+  background: var(--card); color: var(--muted); border: 1px solid var(--border);
+  padding: 9px 16px; border-radius: 9px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+}
+.tab-btn:hover { color: var(--text); border-color: var(--cyan); }
+.tab-btn.active { background: var(--cyan-soft); color: var(--cyan); border-color: var(--cyan); }
+.panel { display: none; }
+.panel.active { display: block; }
+
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 18px 20px; margin-bottom: 18px;
+}
+.card-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 4px; }
+.card-desc { font-size: 0.83rem; color: var(--muted); margin-bottom: 14px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; margin-bottom: 18px; }
+.chart-box { position: relative; height: 340px; width: 100%; }
+.chart-box.tall { height: 390px; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+input[type="text"], select {
+  background: var(--sub); color: var(--text); border: 1px solid var(--border);
+  padding: 8px 12px; border-radius: 8px; font-size: 0.86rem; outline: none;
+}
+input[type="text"]:focus, select:focus { border-color: var(--cyan); }
+button.btn {
+  background: var(--sub); color: var(--sec); border: 1px solid var(--border);
+  padding: 7px 12px; border-radius: 8px; font-size: 0.82rem; cursor: pointer;
+}
+button.btn:hover { border-color: var(--cyan); color: var(--text); }
+button.btn.active { background: var(--cyan-soft); color: var(--cyan); border-color: var(--cyan); font-weight: 600; }
+
+.table-wrap { overflow-x: auto; max-height: 580px; overflow-y: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.83rem; font-variant-numeric: tabular-nums; }
+th {
+  text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border);
+  color: var(--muted); font-size: 0.75rem; white-space: nowrap; background: var(--card); position: sticky; top: 0;
+}
+td { padding: 9px 10px; border-bottom: 1px solid rgba(36, 52, 82, 0.55); vertical-align: middle; }
+tr:hover td { background: rgba(34, 211, 238, 0.04); }
+.num { text-align: right; white-space: nowrap; }
+.badge {
+  display: inline-block; padding: 2px 8px; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 600; white-space: nowrap;
+}
+.b-green { background: var(--green-soft); color: var(--green); }
+.b-red { background: var(--red-soft); color: var(--red); }
+.b-cyan { background: var(--cyan-soft); color: var(--cyan); }
+.b-amber { background: var(--amber-soft); color: var(--amber); }
+
+.notice {
+  border-left: 4px solid var(--cyan); background: var(--sub);
+  padding: 12px 15px; border-radius: 8px; font-size: 0.86rem; color: var(--sec); margin-bottom: 14px;
+}
+.notice.amber { border-left-color: var(--amber); }
+.story-box {
+  background: var(--plot); border: 1px solid var(--border); border-left: 4px solid var(--amber);
+  border-radius: 8px; padding: 12px 16px; margin-bottom: 14px; font-size: 0.88rem; color: var(--sec);
+}
+footer {
+  max-width: 1320px; margin: 28px auto 0; padding: 16px 20px;
+  border-top: 1px solid var(--border); color: var(--muted); font-size: 0.8rem;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+footer a { color: var(--cyan); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap bar-row">
+    <div class="brand">
+      <span class="lab-pill">PREDICTION LAB</span>
+      <h1>预测市场公开实盘账本（Kalshi）</h1>
+    </div>
+    <div class="status-row">
+      <span class="chip ok" id="reconChip">对账校验中...</span>
+      <span class="chip" id="updatedChip">同步时间: --</span>
+      <span class="chip"><a href="https://www.youtube.com/@agy-stock" target="_blank" rel="noopener noreferrer">@agy-stock 频道</a></span>
+      <span class="chip"><a href="../">返回主站</a></span>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="kpi-grid" id="kpiGrid">
+    <div class="kpi"><div class="kpi-lbl">正在加载实盘数据...</div><div class="kpi-val">--</div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('t-overview', this)">1. 资金曲线与进化</button>
+    <button class="tab-btn" onclick="switchTab('t-ledger', this)">2. 完整实盘账本</button>
+    <button class="tab-btn" onclick="switchTab('t-replays', this)">3. 经典比赛分钟级回放</button>
+    <button class="tab-btn" onclick="switchTab('t-stats', this)">4. 纪律与教训统计</button>
+  </div>
+
+  <!-- TAB 1 -->
+  <div id="t-overview" class="panel active">
+    <div class="notice" id="posBanner">正在检查当前持仓状态...</div>
+    <div class="card">
+      <div class="controls" style="justify-content:space-between">
+        <div>
+          <div class="card-title">真实账户资金曲线（初始 $5,000）</div>
+          <div class="card-desc" style="margin-bottom:0">每一笔盈亏均来自美国 CFTC 监管平台 Kalshi 已结算成交，脱敏公开、零误差核对。</div>
+        </div>
+        <div>
+          <button class="btn active" id="btnEqAll" onclick="renderEquity('all')">全部周期</button>
+          <button class="btn" id="btnEqP3" onclick="renderEquity('p3')">仅 AI 护航期 (12/08 后)</button>
+        </div>
+      </div>
+      <div class="chart-box tall"><canvas id="eqChart"></canvas></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">三个阶段的真实进化轨迹</div>
+      <div class="card-desc">从早期情绪化乱做，到学会用限价挂单（低手续费），再到引入 AI 复盘与纪律红线后的对比。</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>阶段</th><th class="num">场次</th><th class="num">胜/负 (胜率)</th><th class="num">限价挂单占比</th><th class="num">手续费</th><th class="num">净盈亏</th><th class="num">两边反手亏/赚</th><th class="num">提前平仓省下/少赚</th></tr></thead>
+          <tbody id="phaseBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2 -->
+  <div id="t-ledger" class="panel">
+    <div class="card">
+      <div class="card-title">完整实盘交易账本（全部已结算事件，按时间倒序）</div>
+      <div class="card-desc">所有盈利、亏损、手续费、以及「如果当时死拿到比赛结束会怎样」全部公开，绝不藏亏损单。</div>
+      <div class="controls">
+        <input type="text" id="lSearch" placeholder="搜索赛事代码 / 品类..." style="min-width:220px" />
+        <select id="lSeries"><option value="ALL">全部品类</option></select>
+        <select id="lPhase">
+          <option value="ALL">全部阶段</option>
+          <option value="P1">前十天崩盘期 (10/27–11/05)</option>
+          <option value="P2">第一个月反击期 (11/06–12/07)</option>
+          <option value="P3">AI 纪律护航期 (12/08 之后)</option>
+        </select>
+        <select id="lResult">
+          <option value="ALL">盈利与亏损</option>
+          <option value="WIN">只看盈利</option>
+          <option value="LOSS">只看亏损</option>
+          <option value="MULTI">只看两边反手</option>
+        </select>
+        <span id="lCount" style="font-size:0.82rem;color:var(--muted)"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>时间 (PST)</th><th>赛事</th><th>品类</th><th class="num">均价</th><th class="num">投入</th><th class="num">下单/挂单%</th><th class="num">手续费</th><th class="num">实际盈亏</th><th class="num">若拿到底</th><th class="num">提前平仓差额</th></tr></thead>
+          <tbody id="ledgerBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div id="t-replays" class="panel">
+    <div class="card">
+      <div class="controls">
+        <button class="btn" id="prevG">◀ 上一场</button>
+        <select id="gSelect" style="min-width:300px;max-width:100%"></select>
+        <button class="btn" id="nextG">下一场 ▶</button>
+      </div>
+      <div class="story-box" id="storyBox"></div>
+      <div class="chart-box tall"><canvas id="replayChart"></canvas></div>
+      <div style="font-size:0.78rem;color:var(--muted);margin-top:8px">
+        青线为主交易球队的 <strong>Kalshi 每分钟赔率（0–100¢）</strong>，橙色阴影为 <strong>实时分差</strong>，绿色 ▲ 为买入，红色 ▼ 为卖出/平仓。
+      </div>
+      <div class="table-wrap" style="margin-top:16px">
+        <table>
+          <thead><tr><th>时间 (PST)</th><th>操作</th><th>节次 / 比分</th><th class="num">价格</th><th class="num">张数</th><th class="num">金额</th><th>方式</th></tr></thead>
+          <tbody id="fillsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4 -->
+  <div id="t-stats" class="panel">
+    <div class="notice amber">
+      <strong>最重要的一条经验：</strong>在预测市场里，决定长期赚钱还是亏钱的往往不是“猜谁赢”，而是<strong>① 买得贵不贵</strong>（50–66¢ 性价比最高，80–89¢ 容易赢了赔小钱、输了伤元气）、<strong>② 手续费</strong>（市价吃单是限价挂单的 4 倍多）、<strong>③ 情绪失控</strong>（同场两边反手亏得最惨）。
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">按品类统计</div>
+        <div class="table-wrap"><table><thead><tr><th>品类</th><th class="num">场次</th><th class="num">胜率</th><th class="num">手续费</th><th class="num">净盈亏</th></tr></thead><tbody id="serBody"></tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-title">按买入价位统计（合约维度）</div>
+        <div class="table-wrap"><table><thead><tr><th>买入价位</th><th class="num">笔数</th><th class="num">胜率</th><th class="num">实际盈亏</th><th class="num">若拿到底</th></tr></thead><tbody id="bandBody"></tbody></table></div>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">单边专注 vs 两边反手 &amp; 下单次数</div>
+        <div class="table-wrap"><table><thead><tr><th>行为习惯</th><th class="num">场次</th><th class="num">胜率</th><th class="num">手续费</th><th class="num">净盈亏</th></tr></thead><tbody id="behavBody"></tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-title">拿到终场结束 vs 提前止盈/平仓</div>
+        <div class="table-wrap"><table><thead><tr><th>退出方式</th><th class="num">合约数</th><th class="num">实际盈亏</th><th class="num">若拿到底</th><th class="num">差额</th></tr></thead><tbody id="exitBody"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span><strong>免责声明：</strong>本页面为个人真实账户交易复盘与量化学习公开账本（数据已脱敏，不含任何订单私钥或账户敏感编号），所有分析由 AI 辅助整理，不构成任何投资、财务或交易建议。事件合约存在本金全部亏损风险。</span>
+  <span><a href="../privacy/">隐私政策</a> · <a href="../terms/">服务条款</a> · <a href="https://www.youtube.com/@agy-stock" target="_blank" rel="noopener noreferrer">@agy-stock</a></span>
+</footer>
+
+<script>
+const fmtUSD = v => (v >= 0 ? '+$' : '-$') + Math.abs(v).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const fmtAbs = v => '$' + Math.abs(v).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const cls = v => v > 0 ? 'pos' : (v < 0 ? 'neg' : '');
+
+let LEDGER = null;
+let REPLAYS = null;
+let eqChart = null;
+let replayChart = null;
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function renderKPIs() {
+  const m = LEDGER.meta, s = LEDGER.summary;
+  document.getElementById('reconChip').textContent = m.reconciled && m.mismatches_count === 0 ? '✓ 零误差对账通过' : '对账检查中';
+  document.getElementById('updatedChip').textContent = `最近同步: ${m.updated_at_pst}`;
+  document.getElementById('kpiGrid').innerHTML = `
+    <div class="kpi ${s.net_pnl>=0?'green':'red'}">
+      <div class="kpi-lbl">账户余额 &amp; 累计交易盈亏</div>
+      <div class="kpi-val ${cls(s.net_pnl)}">${fmtAbs(m.current_balance)}</div>
+      <div class="kpi-sub">初始 $5,000 · 交易净盈亏 <span class="${cls(s.net_pnl)}">${fmtUSD(s.net_pnl)}</span> (利息/返利 ${fmtUSD(m.non_trade_adjustment)})</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">累计场次与胜率</div>
+      <div class="kpi-val cyn">${s.win_rate}%</div>
+      <div class="kpi-sub">${s.events} 场（${s.wins} 胜 / ${s.losses} 负）· 共 ${s.fills} 笔成交</div>
+    </div>
+    <div class="kpi amber">
+      <div class="kpi-lbl">手续费磨损 &amp; 挂单占比</div>
+      <div class="kpi-val amb">-${fmtAbs(s.total_fees)}</div>
+      <div class="kpi-sub">占毛利 ${s.fee_pct_of_gross}% · 限价挂单 ${s.maker_vol_pct}%（吃单均费 ${s.taker_cents_per_contract}¢ vs 挂单 ${s.maker_cents_per_contract}¢）</div>
+    </div>
+    <div class="kpi red">
+      <div class="kpi-lbl">历史最深谷底 &amp; 最大回撤</div>
+      <div class="kpi-val neg">${fmtUSD(s.deepest_trough)}</div>
+      <div class="kpi-sub">最低点 ${s.deepest_trough_date} · 均赚 +$${s.avg_win.toFixed(0)} / 均亏 -$${s.avg_loss.toFixed(0)}</div>
+    </div>
+  `;
+
+  const ops = LEDGER.open_positions || [];
+  const pb = document.getElementById('posBanner');
+  if (ops.length === 0) {
+    pb.innerHTML = `<strong>当前持仓状态：</strong>空仓（100% 现金 ${fmtAbs(m.cash)}，无未结算风险敞口）。数据通过脚本自动从 Kalshi 同步，建议收藏本页查看最新进展。`;
+  } else {
+    pb.innerHTML = `<strong>当前未结算持仓（${ops.length} 个）：</strong> ` + ops.map(o => `<span class="badge b-cyan">${o.ticker} ${o.side} × ${o.contracts}张 ($${o.market_exposure})</span>`).join(' ');
+  }
+}
+
+function renderEquity(mode) {
+  document.getElementById('btnEqAll').classList.toggle('active', mode === 'all');
+  document.getElementById('btnEqP3').classList.toggle('active', mode === 'p3');
+  const arr = mode === 'all' ? LEDGER.daily_curve : LEDGER.daily_curve.filter(x => x.phase === 'P3');
+  if (!arr.length) return;
+  const labels = arr.map(x => x.date.slice(5));
+  const bals = arr.map(x => x.balance_est);
+  const daily = arr.map(x => x.day_pnl);
+  if (eqChart) eqChart.destroy();
+  eqChart = new Chart(document.getElementById('eqChart'), {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [
+        {
+          label: '账户净值 ($)',
+          data: bals,
+          borderColor: '#22d3ee',
+          backgroundColor: 'rgba(34,211,238,0.12)',
+          fill: true,
+          borderWidth: 2.5,
+          pointRadius: mode === 'p3' ? 4 : 2,
+          tension: 0.2,
+          yAxisID: 'y',
+        },
+        {
+          type: 'bar',
+          label: '当日盈亏 ($)',
+          data: daily,
+          backgroundColor: daily.map(v => v >= 0 ? 'rgba(16,185,129,0.5)' : 'rgba(244,63,94,0.5)'),
+          yAxisID: 'y1',
+        }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { labels: { color: '#cbd5e1' } } },
+      scales: {
+        x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(36,52,82,0.35)' } },
+        y: { position: 'left', ticks: { color: '#22d3ee', callback: v => '$' + v }, grid: { color: 'rgba(36,52,82,0.45)' } },
+        y1: { position: 'right', ticks: { color: '#94a3b8', callback: v => '$' + v }, grid: { drawOnChartArea: false } },
+      }
+    }
+  });
+}
+
+function renderPhases() {
+  document.getElementById('phaseBody').innerHTML = LEDGER.phases.map(p => `
+    <tr>
+      <td><strong>${p.label}</strong></td>
+      <td class="num">${p.events}</td>
+      <td class="num">${p.wins}/${p.losses} (${p.win_rate}%)</td>
+      <td class="num">${p.maker_pct}%</td>
+      <td class="num">-${fmtAbs(p.fee)}</td>
+      <td class="num ${cls(p.net_pnl)}">${fmtUSD(p.net_pnl)}</td>
+      <td class="num">${p.multi_events} 场 (${fmtUSD(p.multi_pnl)})</td>
+      <td class="num ${cls(p.exit_saved)}">${fmtUSD(p.exit_saved)}</td>
+    </tr>
+  `).join('');
+}
+
+function initLedgerFilters() {
+  const sel = document.getElementById('lSeries');
+  const sers = [...new Set(LEDGER.events.map(e => e.series_label))];
+  sers.forEach(s => {
+    const opt = document.createElement('option');
+    opt.value = s; opt.textContent = s;
+    sel.appendChild(opt);
+  });
+  ['lSearch', 'lSeries', 'lPhase', 'lResult'].forEach(id => {
+    document.getElementById(id).addEventListener(id === 'lSearch' ? 'input' : 'change', renderLedger);
+  });
+  renderLedger();
+}
+
+function renderLedger() {
+  const q = document.getElementById('lSearch').value.trim().toLowerCase();
+  const ser = document.getElementById('lSeries').value;
+  const ph = document.getElementById('lPhase').value;
+  const res = document.getElementById('lResult').value;
+  const rows = LEDGER.events.filter(e => {
+    if (ser !== 'ALL' && e.series_label !== ser) return false;
+    if (ph !== 'ALL' && e.phase !== ph) return false;
+    if (res === 'WIN' && e.net_pnl <= 0) return false;
+    if (res === 'LOSS' && e.net_pnl >= 0) return false;
+    if (res === 'MULTI' && e.sides_count <= 1) return false;
+    if (q && !`${e.event} ${e.series_label} ${e.tickers_short}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  document.getElementById('lCount').textContent = `显示 ${rows.length} / ${LEDGER.events.length} 场`;
+  document.getElementById('ledgerBody').innerHTML = rows.map(e => `
+    <tr>
+      <td>${e.time_pst}</td>
+      <td><strong>${e.event}</strong> ${e.sides_count > 1 ? '<span class="badge b-red">反手</span>' : ''}</td>
+      <td><span class="badge b-cyan">${e.series_label}</span></td>
+      <td class="num">${e.avg_entry_cents}¢</td>
+      <td class="num">$${e.open_cost.toLocaleString()}</td>
+      <td class="num">${e.orders} 次 / ${e.maker_pct}%</td>
+      <td class="num">-$${e.fee.toFixed(2)}</td>
+      <td class="num ${cls(e.net_pnl)}">${fmtUSD(e.net_pnl)}</td>
+      <td class="num ${cls(e.if_held_pnl)}">${fmtUSD(e.if_held_pnl)}</td>
+      <td class="num ${cls(e.exit_saved)}">${fmtUSD(e.exit_saved)}</td>
+    </tr>
+  `).join('');
+}
+
+function initReplays() {
+  const sel = document.getElementById('gSelect');
+  sel.innerHTML = REPLAYS.games.map((g, i) => `<option value="${i}">${g.title}（${fmtUSD(g.net_pnl)}）</option>`).join('');
+  sel.addEventListener('change', e => renderReplay(Number(e.target.value)));
+  document.getElementById('prevG').addEventListener('click', () => {
+    const i = Math.max(0, Number(sel.value) - 1); sel.value = i; renderReplay(i);
+  });
+  document.getElementById('nextG').addEventListener('click', () => {
+    const i = Math.min(REPLAYS.games.length - 1, Number(sel.value) + 1); sel.value = i; renderReplay(i);
+  });
+  if (REPLAYS.games.length) renderReplay(0);
+}
+
+function renderReplay(idx) {
+  const g = REPLAYS.games[idx];
+  document.getElementById('storyBox').innerHTML = `
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px">
+      <strong>${g.title} · 终场 ${g.final_score}</strong>
+      <span>实盘 <strong class="${cls(g.net_pnl)}">${fmtUSD(g.net_pnl)}</strong> ｜ 若拿到底 <strong class="${cls(g.if_held_pnl)}">${fmtUSD(g.if_held_pnl)}</strong></span>
+    </div>
+    <div>${g.story_note}</div>
+  `;
+  const n = g.chart.labels.length;
+  const buys = new Array(n).fill(null), sells = new Array(n).fill(null);
+  const bm = {}, sm = {};
+  g.fills.forEach(f => {
+    if (f.action === 'BUY') { buys[f.grid_idx] = f.chart_price_cents; (bm[f.grid_idx] = bm[f.grid_idx] || []).push(f); }
+    else { sells[f.grid_idx] = f.chart_price_cents; (sm[f.grid_idx] = sm[f.grid_idx] || []).push(f); }
+  });
+  if (replayChart) replayChart.destroy();
+  replayChart = new Chart(document.getElementById('replayChart'), {
+    type: 'line',
+    data: {
+      labels: g.chart.labels,
+      datasets: [
+        { label: `${g.primary_team} 赔率 (¢)`, data: g.chart.kalshi_cents, borderColor: '#22d3ee', borderWidth: 2.3, pointRadius: 0, tension: 0.15, yAxisID: 'y' },
+        { label: '买入 (▲)', data: buys, borderColor: '#10b981', backgroundColor: '#10b981', pointStyle: 'triangle', pointRadius: 9, showLine: false, yAxisID: 'y' },
+        { label: '卖出/平仓 (▼)', data: sells, borderColor: '#f43f5e', backgroundColor: '#f43f5e', pointStyle: 'triangle', rotation: 180, pointRadius: 9, showLine: false, yAxisID: 'y' },
+        { label: '分差 (右轴)', data: g.chart.margin, borderColor: 'rgba(245,158,11,0.55)', backgroundColor: 'rgba(245,158,11,0.12)', fill: true, borderWidth: 1.2, pointRadius: 0, yAxisID: 'y1' },
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      plugins: {
+        legend: { labels: { color: '#cbd5e1' } },
+        tooltip: {
+          callbacks: {
+            afterBody: items => {
+              if (!items.length) return '';
+              const i = items[0].dataIndex;
+              const lines = [`比分(${g.primary_team}): ${g.chart.scores[i]}`];
+              (bm[i] || []).forEach(f => lines.push(`▲ 买 ${f.team} @${f.raw_price_cents}¢ × ${f.contracts}张 (${f.exec_type})`));
+              (sm[i] || []).forEach(f => lines.push(`▼ 卖 ${f.team} @${f.raw_price_cents}¢ × ${f.contracts}张 (${f.exec_type})`));
+              return lines;
+            }
+          }
+        }
+      },
+      scales: {
+        x: { ticks: { color: '#94a3b8', maxTicksLimit: 10 }, grid: { color: 'rgba(36,52,82,0.3)' } },
+        y: { position: 'left', min: 0, max: 100, ticks: { color: '#22d3ee', callback: v => v + '¢' }, grid: { color: 'rgba(36,52,82,0.4)' } },
+        y1: { position: 'right', ticks: { color: '#f59e0b' }, grid: { drawOnChartArea: false } },
+      }
+    }
+  });
+  document.getElementById('fillsBody').innerHTML = g.fills.map(f => `
+    <tr>
+      <td>${f.time_pst}</td>
+      <td><span class="badge ${f.action==='BUY'?'b-green':'b-red'}">${f.action==='BUY'?'买入':'卖出'} ${f.team}</span></td>
+      <td>Q${f.period} ${f.clock} (${f.score})</td>
+      <td class="num">${f.raw_price_cents}¢</td>
+      <td class="num">${f.contracts}</td>
+      <td class="num">$${f.usd}</td>
+      <td>${f.exec_type}</td>
+    </tr>
+  `).join('');
+}
+
+function renderStats() {
+  document.getElementById('serBody').innerHTML = LEDGER.series_breakdown.map(r => `
+    <tr><td><strong>${r.label}</strong></td><td class="num">${r.events}</td><td class="num">${r.win_rate}%</td><td class="num">-$${r.fee.toFixed(2)}</td><td class="num ${cls(r.net_pnl)}">${fmtUSD(r.net_pnl)}</td></tr>
+  `).join('');
+  document.getElementById('bandBody').innerHTML = LEDGER.discipline.price_bands.map(r => `
+    <tr><td><strong>${r.label}</strong></td><td class="num">${r.count}</td><td class="num">${r.win_rate}%</td><td class="num ${cls(r.net_pnl)}">${fmtUSD(r.net_pnl)}</td><td class="num ${cls(r.if_held_pnl)}">${fmtUSD(r.if_held_pnl)}</td></tr>
+  `).join('');
+  document.getElementById('behavBody').innerHTML = [...LEDGER.discipline.side_discipline, ...LEDGER.discipline.order_freq].map(r => `
+    <tr><td>${r.label}</td><td class="num">${r.events}</td><td class="num">${r.win_rate}%</td><td class="num">-$${r.fee.toFixed(2)}</td><td class="num ${cls(r.net_pnl)}">${fmtUSD(r.net_pnl)}</td></tr>
+  `).join('');
+  document.getElementById('exitBody').innerHTML = LEDGER.discipline.exit_compare.map(r => `
+    <tr><td>${r.label}</td><td class="num">${r.count}</td><td class="num ${cls(r.actual_pnl)}">${fmtUSD(r.actual_pnl)}</td><td class="num ${cls(r.if_held_pnl)}">${fmtUSD(r.if_held_pnl)}</td><td class="num ${cls(r.saved)}">${fmtUSD(r.saved)}</td></tr>
+  `).join('');
+}
+
+async function boot() {
+  const v = Date.now();
+  const [lRes, rRes] = await Promise.all([
+    fetch(`./data/ledger.json?v=${v}`),
+    fetch(`./data/replays.json?v=${v}`),
+  ]);
+  LEDGER = await lRes.json();
+  REPLAYS = await rRes.json();
+  renderKPIs();
+  renderEquity('all');
+  renderPhases();
+  initLedgerFilters();
+  initReplays();
+  renderStats();
+}
+boot().catch(err => {
+  document.getElementById('kpiGrid').innerHTML = `<div class="kpi red"><div class="kpi-lbl">数据加载失败</div><div class="kpi-sub">${err.message}</div></div>`;
+});
+</script>
+</body>
+</html>
