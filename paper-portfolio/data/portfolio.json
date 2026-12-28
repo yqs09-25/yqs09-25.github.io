@@ -1,0 +1,1242 @@
+{
+  "as_of": "2026-12-28",
+  "generated_at_et": "2026-12-28 16:16 EST",
+  "generated_at_pt": "2026-12-28 13:16 PST",
+  "inception_date": "2026-12-11",
+  "trading_days": 12,
+  "account_mode": "ALPACA_PAPER_EQUITY_AND_DEFINED_RISK_OPTIONS",
+  "disclaimer": "Alpaca Paper Trading 纯AI模拟账户（美股正股 + 限定风险垂直价差/备兑期权，零裸卖、零末日），仅供量化投研记录与分享，不构成任何投资建议。",
+  "summary": {
+    "equity": 1007068.96,
+    "cash": 318733.44,
+    "long_market_value": 688335.52,
+    "cash_pct": 31.65,
+    "ai_factor_pct": 7.7,
+    "venture_pct": 0.0,
+    "day_pnl": 732.67,
+    "day_pnl_pct": 0.07,
+    "cum_return_pct": 0.71,
+    "spy_cum_return_pct": 4.73,
+    "alpha_pct": -4.02,
+    "max_drawdown_pct": -0.02,
+    "realized_pnl_cum": 0.0,
+    "unrealized_pnl": 7069.01,
+    "win_rate_pct": null,
+    "closed_trades": 0,
+    "vix_close": 15.46,
+    "spy_close": 738.64
+  },
+  "positions": [
+    {
+      "symbol": "AVGO",
+      "bucket": "core",
+      "is_ai_factor": true,
+      "qty": 92.0,
+      "avg_entry_price": 381.37,
+      "current_price": 403.99,
+      "market_value": 37167.08,
+      "weight_pct": 3.69,
+      "unrealized_pl": 2081.3,
+      "unrealized_pl_pct": 5.93,
+      "stop_loss_price": 300.0,
+      "redline_25_price": 286.03,
+      "target_label": "$480-$504 (分批止盈30%推保护)",
+      "horizon": "核心长线 6-18个月",
+      "selection_reason": "12-28尾盘复核(已持92股@$381.37, 3.68%, 浮盈+5.66%)：对华AI芯片出口限制立法生效日逆势上涨+1.15%收$402.96(低开$393.62拉52%下影光头阳线，上影仅1.3%)尽显AI定制ASIC真龙头溢价；因全天量比仅0.31x(节后极度缩量)且TD 12/9临近$408-$414顶部岛形缺口强压，既无放量滞涨不减仓、亦不追缩量阳线，稳持待节后放量(>=1.2x)突破>$415或回踩>=8%间距$355-$381再加仓"
+    },
+    {
+      "symbol": "BLK",
+      "bucket": "core",
+      "is_ai_factor": false,
+      "qty": 33.0,
+      "avg_entry_price": 1113.85,
+      "current_price": 1141.53,
+      "market_value": 37670.49,
+      "weight_pct": 3.74,
+      "unrealized_pl": 913.44,
+      "unrealized_pl_pct": 2.48,
+      "stop_loss_price": 905.0,
+      "redline_25_price": 835.39,
+      "target_label": "$1232-$1250 (前高与卖方最低目标减仓30%推保护)",
+      "horizon": "核心长线 6-18个月",
+      "selection_reason": "0% AI正交金融核心T1试探底仓：回踩SMA200($1075)/252D RVWAP($1070)后连涨4日，12-16(1.70x)与12-18(2.51x)放量收复BBI与4触颈线$1106-$1121且OBV领先创20日新高；市场受IBIT回撤与OCC稳定币新规(<0.5% AUM)错杀，+1y PE 17.3x低于常规底($1157)、FCF 4.92%、0y EPS近30天13上1下、卖方最低目标$1250、SEC近30天零利空；DEFENSIVE体制下以3.67%轻仓(1R风险0.69%)试探入场，止损$905(-18.7%)"
+    },
+    {
+      "symbol": "BOXX",
+      "bucket": "cash_yield",
+      "is_ai_factor": false,
+      "qty": 3345.0,
+      "avg_entry_price": 119.53,
+      "current_price": 119.59,
+      "market_value": 400028.55,
+      "weight_pct": 39.72,
+      "unrealized_pl": 200.7,
+      "unrealized_pl_pct": 0.05,
+      "stop_loss_price": 113.0,
+      "redline_25_price": 89.65,
+      "target_label": "年化~4%零分红净值复利停泊(保留38%纯现金弹药)",
+      "horizon": "现金收益管理 1-12个月",
+      "selection_reason": "Route B闲置现金效率优化：买入MCK后纯现金仍高达78.4%，按策略将40%($400k, 3345股@$119.53)超额闲置现金停泊至零分红箱式期权国债ETF BOXX(1年纯净值+3.96%，完美规避Alpaca Paper不派发SGOV分红缺陷)，同时保留约38%纯现金应对明日PCE与后续股票建仓"
+    },
+    {
+      "symbol": "BRK.B",
+      "bucket": "core",
+      "is_ai_factor": false,
+      "qty": 112.0,
+      "avg_entry_price": 583.88,
+      "current_price": 588.87,
+      "market_value": 65953.44,
+      "weight_pct": 6.55,
+      "unrealized_pl": 558.88,
+      "unrealized_pl_pct": 0.85,
+      "stop_loss_price": 495.0,
+      "redline_25_price": 437.91,
+      "target_label": "$628-$665 (投行高目标与Fib扩展减仓30%推保护)",
+      "horizon": "核心长线 6-18个月",
+      "selection_reason": "Route B Model 4第4领军股(RAM 1.008, 动量+15.8%/超低波15.7%)、0% AI零分红复利堡垒：FCF收益率4.23%/+1y EPS 90天+2.8%(近7天2上0下)/SEC近30天零利空/GMMA回踩买点+WVAD正扩张+OBV>20D；12-22 15:35 ET尾盘确认站稳3触下降趋势线($581.65)与预设$582触发位(58%下影锤子阳线)，以6.5% T1轻仓(112股, 限价$584.50, 1R=1.0%)建仓，预留T2待回踩$533-$548或放量突破>$607"
+    },
+    {
+      "symbol": "LLY",
+      "bucket": "core",
+      "is_ai_factor": false,
+      "qty": 29.0,
+      "avg_entry_price": 1325.17,
+      "current_price": 1346.75,
+      "market_value": 39055.75,
+      "weight_pct": 3.88,
+      "unrealized_pl": 625.82,
+      "unrealized_pl_pct": 1.63,
+      "stop_loss_price": 1140.0,
+      "redline_25_price": 993.88,
+      "target_label": "$1530-$1542 (卖方均值与趋势反转门槛减仓30%)",
+      "horizon": "核心长线 6-18个月",
+      "selection_reason": "已持29股@$1325.17(3.79%, 浮亏-1.1%)：12-07 8-K新增$300亿回购(共$360亿)+分红+15%，+1y PE 25.6x/+1y EPS 90天+7.9%；12-21消化ABBV $22亿减肥药并购与价格压制传闻，盘中探$1294.15后缩量0.64x再拉70%长下影锤子守稳$1310.74(较12-18低点$1285.35抬高底点，TD 8/9)，连两日守稳$1288-$1307颈线，稳持待>=8%间距T2 $1148-$1219或放量破>$1432"
+    },
+    {
+      "symbol": "MCK",
+      "bucket": "core",
+      "is_ai_factor": false,
+      "qty": 62.0,
+      "avg_entry_price": 1070.58,
+      "current_price": 1098.5,
+      "market_value": 68107.0,
+      "weight_pct": 6.76,
+      "unrealized_pl": 1731.28,
+      "unrealized_pl_pct": 2.61,
+      "stop_loss_price": 870.0,
+      "redline_25_price": 802.93,
+      "target_label": "$1175-$1255 (卖方均值/投行目标减仓30%推保护)",
+      "horizon": "核心长线 6-18个月",
+      "selection_reason": "Route B Model 4全市场第1领军股(RAM 1.168, 动量+31.2%/年化波26.7%)、0% AI正交防御龙头：+1y PE 20.4x合理偏低、FCF收益率5.99%、+1y EPS近30天16家上调/0家下调(90天+3.9%)、12-03 8-K为常规$30亿银团授信零雷且受益Main Street Pharmacy Access Act；今逆SOXX(-6.0%)走强+1.1%处于GMMA长线向上/短线回踩买点区(OBV>20日线、无顶背离)，已买入62股(6.6% T1, 1R=1.25%)，预留T2待突破>$1105或回踩$945-$985"
+    },
+    {
+      "symbol": "MSFT",
+      "bucket": "core",
+      "is_ai_factor": true,
+      "qty": 87.0,
+      "avg_entry_price": 452.82,
+      "current_price": 463.83,
+      "market_value": 40353.21,
+      "weight_pct": 4.01,
+      "unrealized_pl": 957.59,
+      "unrealized_pl_pct": 2.43,
+      "stop_loss_price": 345.0,
+      "redline_25_price": 339.62,
+      "target_label": "$570-$634 (分批止盈推保护)",
+      "horizon": "核心长线 6-18个月",
+      "selection_reason": "已持87股@$452.82(3.93%, 浮亏-0.15%)：+1y PE 18.6x(低于保守底)/近30天+1y EPS 25上3下/12-09 8-K常规AGM零雷/卖方均值$634.1(+40.2%)；12-18以2.20x放量收$452.15(+2.95%)完成三日早晨之星并收复SMA200($449.39)与BBI($447.08)，稳持待>=8%回踩$408-$416或右侧放量突破>$490"
+    }
+  ],
+  "options": {
+    "covered_calls": [],
+    "vertical_spreads": [],
+    "unpaired_legs": [],
+    "total_contracts": 0,
+    "total_market_value": 0.0,
+    "total_unrealized_pl": 0.0,
+    "total_max_loss_dollars": 0.0,
+    "total_max_loss_pct": 0.0,
+    "ai_bullish_max_loss_dollars": 0.0,
+    "short_call_contracts_by_root": {},
+    "alerts": []
+  },
+  "risk_alerts": [],
+  "post_analysis": {
+    "closed_trades": 0,
+    "wins": 0,
+    "losses": 0,
+    "win_rate_pct": null,
+    "avg_win_pct": 0.0,
+    "avg_loss_pct": 0.0,
+    "win_loss_ratio": null,
+    "avg_win_r": 0.0,
+    "avg_loss_r": 0.0,
+    "expectancy_r": 0.0,
+    "profit_factor": null,
+    "largest_win_pct": 0.0,
+    "largest_loss_pct": 0.0,
+    "avg_hold_days_winners": null,
+    "avg_hold_days_losers": null,
+    "consecutive_losses": 0,
+    "sample_size_target": 20,
+    "sample_progress": "0/20",
+    "sample_ready": false,
+    "progressive_exposure_mode": "NORMAL"
+  },
+  "distribution_days": {
+    "SPY": {
+      "symbol": "SPY",
+      "window": 25,
+      "count": 3,
+      "dates": [
+        "2026-11-25",
+        "2026-12-04",
+        "2026-12-28"
+      ],
+      "alert_threshold": 4,
+      "regime": "CAUTION",
+      "intraday_bar_excluded": false
+    },
+    "QQQ": {
+      "symbol": "QQQ",
+      "window": 25,
+      "count": 2,
+      "dates": [
+        "2026-12-04",
+        "2026-12-28"
+      ],
+      "alert_threshold": 4,
+      "regime": "NORMAL",
+      "intraday_bar_excluded": false
+    }
+  },
+  "watchlist_plans": [
+    {
+      "symbol": "ABBV",
+      "bucket": "swing",
+      "horizon": "右侧高盈亏比波段 2-8周",
+      "selection_reason": "W52复核(0% AI/Model 4前12)：近21日SEC零新件无雷，12-21 $22亿GLP-1合作+12-23重递FDA BLA催化，+1y PE 18.0x/FCF 3.42%/+1y EPS 30天13上2下，OBV>20D；现报$292.62(0.21x缩量)处于8触上升线($289.2)与5触下降线($292.4)三角末梢且$300-$304为强压，已持MCK+LLY故严守高盈亏比条件：仅在放量破>$304或回踩$280-$289出止跌形态介入",
+      "entry_boxes": [
+        "节后放量(>=1.2x)收盘站稳>$304 (T1 4%, 突破月度强压确认Stage2加速)",
+        "$280-$289 (T1 4%, 8触上升线+SMA50+云顶缩量止跌)"
+      ],
+      "stop_loss_price": 273.0,
+      "take_profit_zones": [
+        "$318-$322 (卖方均值与Fib 1.272落袋50%推保本)",
+        "$340-$350"
+      ],
+      "invalidation_condition": "常规盘收盘跌破$273(失守SMA100 $275与云底, 波段<=10%红线/严禁摊平)"
+    },
+    {
+      "symbol": "CEG",
+      "bucket": "swing",
+      "horizon": "右侧高盈亏比波段 2-8周",
+      "selection_reason": "12-28尾盘复核(0% AI核电波段观察)：已核验12-22 8-K实锤PJM 2029-2030全电厂清算、12-11 8-K/A常规董事任命零雷；今日收跌-1.97%报$275.13(开$279.10/低$273.56, 实体阴线-1.42%, 下影仅24.4%, 量比0.33x, TD下跌1/9)未走出标准止跌形态，且下方紧邻$253.44-$255.09未补缺口存在潜在顶部岛形反转红警，严守不止跌不买纪律继续观望，等待$264-$274实盘止跌K线或放量突破>$287",
+      "entry_boxes": [
+        "$264-$274 (T1 4%, SMA200+60D RVWAP+筹码峰实盘止跌形态确认)",
+        "节后放量(>=1.2x)收盘站稳>$287 (T1 4%, 突破5触下降线$283-$285右侧波段)"
+      ],
+      "stop_loss_price": 259.0,
+      "take_profit_zones": [
+        "$308 (第一强压落袋50%推保本)",
+        "$329-$335 (卖方均值与半年高点)"
+      ],
+      "invalidation_condition": "常规盘收盘跌破$259(波段<=10%硬红线/严禁摊平)或跳空跌破$253触发顶部岛形反转"
+    },
+    {
+      "symbol": "CVX",
+      "bucket": "core",
+      "horizon": "核心长线 6-18个月",
+      "selection_reason": "W52更新箱体：现报$209.73上穿4触下降线($204.27)且WVAD正扩/OBV>20D，+1y PE 12.9x/FCF 6.37%/+1y EPS 90天+19.8%/SEC近21天零雷；但上方紧邻$211-$219超强压力(SMA50 $214.35+60D RVWAP $213.45+云层)且GMMA长线仍压制，将T1低吸箱体上调至最新共振区$191-$200(SMA200 $199.1/252D RVWAP $192.7)，右侧突破上移至放量站稳>$219",
+      "entry_boxes": [
+        "$191-$200 (T1 4%, SMA200+252D RVWAP+10.7%筹码峰止跌确认)",
+        "$176-$186 (T2 4%, 向上缺口与结构支撑)",
+        "节后放量(>=1.2x)收盘站稳>$219 (右侧突破Kumo云顶与强压T1 4%)"
+      ],
+      "stop_loss_price": 165.0,
+      "take_profit_zones": [
+        "$235-$242 (前高与卖方均值减仓30%推保护)",
+        "$266+"
+      ],
+      "invalidation_condition": "常规盘收盘跌破$165(严守<=25%红线)或原油回落致+1y EPS连续下修"
+    },
+    {
+      "symbol": "DIS",
+      "bucket": "core",
+      "horizon": "核心长线 6-18个月",
+      "selection_reason": "12-28尾盘复核(0% AI传媒核心观察)：+1y PE 15.7x(低于常规下限$155)/FCF 3.23%/+1y EPS 90天+3.5%(近7天6上2下)/SEC零新雷；今日高开$136.00受阻$136-$138强压收阴$135.18(-0.80%, 量比0.33x)且维持日线顶背离，尚未回踩至$128-$133低吸箱体，继续等待缩量回踩$128-$133出止跌形态或节后放量(>=1.2x)站稳>$136",
+      "entry_boxes": [
+        "$128-$133 (T1 4%, BBI$132.5+20D RVWAP$130.4+7触上升趋势线$128.4缩量止跌冷却顶背离)",
+        "节后放量(>=1.2x)收盘站稳>$136 (右侧抹平顶背离确认半年新高突破T1 4%)"
+      ],
+      "stop_loss_price": 108.0,
+      "take_profit_zones": [
+        "$148-$156 (Fib 1.272与+1y常规下限减仓30%推保护)",
+        "$165+"
+      ],
+      "invalidation_condition": "常规盘收盘跌破$108(失守SMA200$107.1与云底)或流媒体净增/EPS修正转弱"
+    },
+    {
+      "symbol": "GLD",
+      "bucket": "hedge",
+      "horizon": "宏观避险对冲 3-12个月",
+      "selection_reason": "W52继续降档待机：受10Y美债5.03%与1月加息预期压制，黄金连跌三周，GLD现报$332.44(-34.8%熊市，TD 11/9且全线压于SMA20-200下方，OBV<20D)；上方$332-$376形成超强套牢区，严禁盲目抄底，仅保留$313-$318季度结构低点止跌或放量收复SMA50(>$354)作为BEAR_SHIELD触发条件",
+      "entry_boxes": [
+        "$313-$318 (T1 4%, 季度结构低点止跌确认)",
+        "放量(>=1.2x)收复>$354 (右侧重新站稳SMA50转强)"
+      ],
+      "stop_loss_price": 252.48,
+      "take_profit_zones": [
+        "$354-$376 (反弹强压减仓推保护)"
+      ],
+      "invalidation_condition": "向下放量跌穿$313或美联储实质开启连续加息周期"
+    },
+    {
+      "symbol": "PG",
+      "bucket": "core",
+      "horizon": "核心长线 6-18个月",
+      "selection_reason": "W52新增Model 4第6领军股(RAM 1.059, 动量+21.4%/低波20.2%)、0% AI必需消费正交补位：+1y PE 23.7x/FCF 3.09%/+1y EPS近30天3上1下/SEC近21天零雷/GMMA多头排列+WVAD正扩张+OBV>20D且无顶背离；现报$176.49紧贴$177-$179强压(距卖方均值$181.4仅+2.8%)，严守不追箱体上沿纪律，静待回踩$162-$172超强箱体(SMA50 $168.7/60D RVWAP $165.5)止跌或节后放量站稳>$180",
+      "entry_boxes": [
+        "$162-$172 (T1 3%, 60D RVWAP+SMA50+Kumo云顶缩量止跌)",
+        "$141-$154 (T2 3%, 252D RVWAP+SMA200铁底)",
+        "节后放量(>=1.2x)收盘站稳>$180 (右侧突破T1 3%)"
+      ],
+      "stop_loss_price": 148.0,
+      "take_profit_zones": [
+        "$188-$195 (Fib扩展与+1y上限减仓30%推保护)",
+        "$205+"
+      ],
+      "invalidation_condition": "放量收盘跌穿$148(失守SMA200 $151.9)或销量下滑致+1y EPS下修"
+    },
+    {
+      "symbol": "UNP",
+      "bucket": "core",
+      "horizon": "核心长线 6-18个月",
+      "selection_reason": "W52复核(0% AI工业正交核心)：+1y PE 20.0x/FCF 2.94%/+1y EPS 30天19上1下/卖方均值$332.8(+14.7%)/近21天SEC零新件，OBV领先创20日新高；现报$290.10(0.28x缩量)仍受制于GMMA长线及$304-$315强压，且1-8面临STB第55号裁定重查期限(涉$85B并购NSC)+近两季$0回购+5.60%高空头，须待1-8监管靴子落地/放量破>$306或深踩$259-$280止跌",
+      "entry_boxes": [
+        "$259-$280 (T1 3%, SMA200 $278.7+252D RVWAP $270.8+筹码峰缩量止跌)",
+        "$246-$250 (T2 3%, 半年结构铁底)",
+        "1-8 STB落地后放量站稳>$306 (右侧突破5触下降线T1 3%)"
+      ],
+      "stop_loss_price": 235.0,
+      "take_profit_zones": [
+        "$315-$333 (前压与卖方均值减仓30%推保护)",
+        "$360+"
+      ],
+      "invalidation_condition": "放量跌穿$235.00、1-8 STB调查升级为并购/治理实质处罚，或EPS修正转负"
+    },
+    {
+      "symbol": "V",
+      "bucket": "swing",
+      "horizon": "波段 2-8周",
+      "selection_reason": "12-28尾盘复核(Model 4第5领军股, RAM 1.068)：+1y PE 26.1x合理/+1y EPS 30天18上8下/SEC零雷/GMMA多头+WVAD正扩+OBV>20D；今日盘中上冲$448.63后遇阻回落收$447.17(-0.05%, 长上影57.5%, 量比仅0.33x)且日线顶背离未化解，严守不追缩量新高纪律，静待节后放量(>=1.2x)站稳>$448抹平背离或回踩$430-$444冷却止跌",
+      "entry_boxes": [
+        "节后放量(>=1.2x)收盘站稳>$448 (T1 3%-4%, 抹平顶背离确认Stage2新高)",
+        "缩量回踩$430-$444(前高颈线/20D RVWAP)或$410-$421(SMA50)企稳 (T1 3%-4%)"
+      ],
+      "stop_loss_price": 410.0,
+      "take_profit_zones": [
+        "$473-$478 (Fib 1.272减仓50%推保本)",
+        "$510-$517 (Fib 1.618与+1y上限)"
+      ],
+      "invalidation_condition": "放量收盘跌破$410.00(波段<=10%硬红线/严禁摊平)"
+    }
+  ],
+  "tape_notes": [
+    {
+      "timestamp_et": "2026-12-28T10:09:52-05:00",
+      "clock_et": "10:09 ET",
+      "date": "2026-12-28",
+      "session": "intraday",
+      "spy_price": 736.29,
+      "spy_chg_pct": -0.53,
+      "qqq_price": 675.5,
+      "qqq_chg_pct": -0.78,
+      "vix": 16.66,
+      "market_note": "12-28 10:05 ET节后首轮深度巡盘(净值$1,006.1k，权益28.6%/现金31.7%/BOXX 39.8%/AI因子7.6%，0告警)：10Y美债5.02%/30Y 5.43%、11月商品贸易逆差创纪录$162.7B叠加AI巨头CDS创历史新高，SPY报$735.96(-0.58%)早盘微回落至SMA200($737.39)下方，QQQ(-0.87%, 预计量比1.36x)与SOXX(-0.93%, 2.37x)承压而XLE(+0.50%)/XLP(+0.32%)领涨、RSP(-0.21%)显著跑赢SPY；6只持仓股全线浮盈且均站稳SMA200并跑赢SHY(AVGO +4.15%/MCK +2.42%/MSFT +2.33%/BLK +2.11%/LLY +1.36%/BRK.B +0.94%)，但未达>=4%金字塔加仓间距；8只观察股整体仍处节后缩量(预计量比0.40x-0.64x)：V($447.38)距$448突破位仅$0.62但缩量且带日线顶背离、CEG($274.42,-2.22%)贴近$264-$274上沿但无止跌K线且下方$253.4-$255.1留岛形反转缺口警示、DIS($135.19)未入$128-$133且带顶背离、ABBV($294.24)仍受制于$300-$304强压；--auto-tickers扫描ASML/TGT/META/CRM/UNH/TSLA均不符合风控或处于熊市均线压制(TSLA -2.99%已查14日SEC零新件、SBC占营业利润162%跳过)。严格执行缩量不认突破与不止跌不买纪律，静待12:05 ET午盘量能与15:30 ET尾盘确认。",
+      "focus_tickers": [
+        "SPY",
+        "QQQ",
+        "AVGO",
+        "BLK",
+        "BRK.B",
+        "LLY",
+        "MCK",
+        "MSFT",
+        "V",
+        "CEG",
+        "DIS",
+        "ABBV",
+        "PG",
+        "CVX",
+        "UNP",
+        "GLD",
+        "TSLA"
+      ],
+      "ticker_quotes": {
+        "SPY": {
+          "price": 736.29,
+          "chg_pct": -0.53
+        },
+        "QQQ": {
+          "price": 675.5,
+          "chg_pct": -0.78
+        },
+        "AVGO": {
+          "price": 396.83,
+          "chg_pct": -0.39
+        },
+        "BLK": {
+          "price": 1138.23,
+          "chg_pct": -0.33
+        },
+        "LLY": {
+          "price": 1345.12,
+          "chg_pct": -0.35
+        },
+        "MCK": {
+          "price": 1096.48,
+          "chg_pct": 0.33
+        },
+        "MSFT": {
+          "price": 463.73,
+          "chg_pct": -0.62
+        },
+        "V": {
+          "price": 447.48,
+          "chg_pct": 0.02
+        },
+        "CEG": {
+          "price": 274.86,
+          "chg_pct": -2.07
+        },
+        "DIS": {
+          "price": 135.0,
+          "chg_pct": -0.93
+        },
+        "ABBV": {
+          "price": 294.41,
+          "chg_pct": 0.61
+        },
+        "PG": {
+          "price": 175.66,
+          "chg_pct": -0.47
+        },
+        "CVX": {
+          "price": 211.45,
+          "chg_pct": 0.82
+        },
+        "UNP": {
+          "price": 292.03,
+          "chg_pct": 0.67
+        },
+        "GLD": {
+          "price": 328.79,
+          "chg_pct": -1.1
+        },
+        "TSLA": {
+          "price": 381.57,
+          "chg_pct": -3.04
+        }
+      },
+      "decision": "纪律持仓观望(0新单)"
+    },
+    {
+      "timestamp_et": "2026-12-28T11:05:36-05:00",
+      "clock_et": "11:05 ET",
+      "date": "2026-12-28",
+      "session": "intraday_heartbeat",
+      "spy_price": 735.83,
+      "spy_chg_pct": -0.59,
+      "qqq_price": 674.49,
+      "qqq_chg_pct": -0.93,
+      "vix": 16.23,
+      "market_note": "轻量心跳检查：市场平稳(NORMAL, VIX=16.23, SPY=-0.59%)且未到下次深查窗口(2026-12-28T12:09:55-05:00)。",
+      "focus_tickers": [
+        "AVGO",
+        "BLK",
+        "BOXX",
+        "BRK.B",
+        "LLY",
+        "MCK"
+      ],
+      "ticker_quotes": {
+        "AVGO": {
+          "price": 396.8,
+          "chg_pct": -0.4
+        },
+        "BLK": {
+          "price": 1137.01,
+          "chg_pct": -0.44
+        },
+        "BOXX": {
+          "price": 119.59,
+          "chg_pct": 0.03
+        },
+        "LLY": {
+          "price": 1347.58,
+          "chg_pct": -0.16
+        },
+        "MCK": {
+          "price": 1096.23,
+          "chg_pct": 0.31
+        }
+      },
+      "decision": "维持原计划观望(跳过深扫)"
+    },
+    {
+      "timestamp_et": "2026-12-28T12:08:36-05:00",
+      "clock_et": "12:08 ET",
+      "date": "2026-12-28",
+      "session": "intraday",
+      "spy_price": 737.22,
+      "spy_chg_pct": -0.41,
+      "qqq_price": 675.99,
+      "qqq_chg_pct": -0.71,
+      "vix": 16.04,
+      "market_note": "12-28 12:05 ET午盘深度巡盘(净值$1,006.7k，权益28.61%/现金31.66%/BOXX 39.73%/AI因子7.66%，0告警)：VIX由早盘16.81回落至16.03(Contango 0.85)，10Y 5.03%/30Y 5.44%高位压制叠加古巴局势与AI芯片出口限制落地，SPY探$734.78后拉出61%长下影收复至$737.28(-0.40%，预计量比0.57x)紧贴SMA200($737.39)，QQQ(-0.70%)拉出75%长下影，RSP(-0.15%)跑赢SPY，XLP(+0.41%)/XLE(+0.33%)领涨、XLC/XLK承压。全组合6只持仓股全线浮盈且均高于SMA200并跑赢SHY(AVGO +4.36%抗跌-0.05%/MSFT +2.87%/MCK +2.52%/BLK +2.22%/LLY +1.83%/BRK.B +1.06%)，但节后全市场缩量(个股预计量比0.18x-0.45x)且无>=3%异动，未达加仓或止盈条件。8只观察股均未触发高赔率买点：CEG($274.85,-2.07%,0.42x)初入$264-$274箱体上沿但实体阴线-1.52%/下影仅20%未现止跌形态且严防$253.4缺口岛形反转；V($447.79,0.45x)缩量滞涨$448下未能抹平顶背离亦未回踩$430-$444；DIS($135.28)/PG($176.04)/ABBV($293.65)/CVX($212.20)/UNP($292.30)/GLD($328.73)均处阻力下沿或缩量中间区。维持0新单，保留31.66%现金静待14:05 ET及15:30 ET尾盘确认止跌或放量突破。",
+      "focus_tickers": [
+        "SPY",
+        "QQQ",
+        "AVGO",
+        "BLK",
+        "BRK.B",
+        "LLY",
+        "MCK",
+        "MSFT",
+        "CEG",
+        "V",
+        "DIS",
+        "ABBV",
+        "PG",
+        "CVX",
+        "UNP",
+        "GLD"
+      ],
+      "ticker_quotes": {
+        "SPY": {
+          "price": 737.22,
+          "chg_pct": -0.41
+        },
+        "QQQ": {
+          "price": 675.99,
+          "chg_pct": -0.71
+        },
+        "AVGO": {
+          "price": 398.33,
+          "chg_pct": -0.01
+        },
+        "BLK": {
+          "price": 1138.74,
+          "chg_pct": -0.29
+        },
+        "LLY": {
+          "price": 1349.2,
+          "chg_pct": -0.04
+        },
+        "MCK": {
+          "price": 1098.57,
+          "chg_pct": 0.52
+        },
+        "MSFT": {
+          "price": 465.64,
+          "chg_pct": -0.21
+        },
+        "CEG": {
+          "price": 274.79,
+          "chg_pct": -2.09
+        },
+        "V": {
+          "price": 447.74,
+          "chg_pct": 0.07
+        },
+        "DIS": {
+          "price": 135.33,
+          "chg_pct": -0.69
+        },
+        "ABBV": {
+          "price": 293.66,
+          "chg_pct": 0.36
+        },
+        "PG": {
+          "price": 176.02,
+          "chg_pct": -0.27
+        },
+        "CVX": {
+          "price": 212.21,
+          "chg_pct": 1.18
+        },
+        "UNP": {
+          "price": 292.4,
+          "chg_pct": 0.79
+        },
+        "GLD": {
+          "price": 328.68,
+          "chg_pct": -1.13
+        }
+      },
+      "decision": "纪律持仓观望(0新单)"
+    },
+    {
+      "timestamp_et": "2026-12-28T13:05:33-05:00",
+      "clock_et": "13:05 ET",
+      "date": "2026-12-28",
+      "session": "intraday_heartbeat",
+      "spy_price": 737.08,
+      "spy_chg_pct": -0.43,
+      "qqq_price": 675.55,
+      "qqq_chg_pct": -0.78,
+      "vix": 15.88,
+      "market_note": "轻量心跳检查：市场平稳(CALM, VIX=15.88, SPY=-0.43%)且未到下次深查窗口(2026-12-28T14:08:39-05:00)。",
+      "focus_tickers": [
+        "AVGO",
+        "BLK",
+        "BOXX",
+        "BRK.B",
+        "LLY",
+        "MCK"
+      ],
+      "ticker_quotes": {
+        "AVGO": {
+          "price": 398.52,
+          "chg_pct": 0.04
+        },
+        "BLK": {
+          "price": 1137.54,
+          "chg_pct": -0.39
+        },
+        "BOXX": {
+          "price": 119.58,
+          "chg_pct": 0.02
+        },
+        "LLY": {
+          "price": 1352.25,
+          "chg_pct": 0.18
+        },
+        "MCK": {
+          "price": 1098.71,
+          "chg_pct": 0.54
+        }
+      },
+      "decision": "维持原计划观望(跳过深扫)"
+    },
+    {
+      "timestamp_et": "2026-12-28T14:09:13-05:00",
+      "clock_et": "14:09 ET",
+      "date": "2026-12-28",
+      "session": "intraday",
+      "spy_price": 737.66,
+      "spy_chg_pct": -0.35,
+      "qqq_price": 676.83,
+      "qqq_chg_pct": -0.59,
+      "vix": 15.67,
+      "market_note": "12-28 14:05 ET午后深度巡盘(净值$1,006.8k，权益28.61%/现金31.66%/BOXX 39.73%/AI因子7.67%，0告警)：VIX续降至15.70(Contango 0.85)，10Y 5.04%/30Y 5.45%高位叠加11月商品贸易逆差创纪录(-$162.7B)与AI芯片出口限制落地，SPY报$737.98(-0.30%, 下影46.8%, 预计量比0.47x)微站SMA200($737.40)与SMA50($737.93)，QQQ报$677.22(-0.53%, 下影67.4%, 量比0.56x)，RSP(-0.14%)跑赢SPY，XLP(+0.49%)/XLE(+0.21%)领涨、XLC(-0.74%)/XLK(-0.53%)领跌。6只持仓股全线浮盈且均高于SMA200跑赢SHY(AVGO $400.17 +4.91%逆SOXX -0.51%拉63%下影，MSFT +2.66%/MCK +2.40%/BLK +2.16%/LLY +1.79%/BRK.B +1.13%)，无任何止损或滞涨告警。8只观察股均未触发高胜率买点且全市场极度缩量(预计量比0.23x-0.38x)：CEG($274.54, -2.18%, 实体-1.63%/下影仅15.2%, 量比0.34x)虽已一手核验12-22 8-K确认PJM 2029-2030容量拍卖全部电厂清算且轻触$264-$274上沿($273.56)，但系实体阴线无止跌形态且严防$253.4未补缺口岛形反转；V($447.20, -0.05%, 上影56.1%, 量比0.34x)上探$448.63受阻且带日线顶背离，缩量无法抹平背离；ABBV($293.77)/DIS($135.54顶背离)/PG($175.78)/CVX($212.50撞+1y上限$211与强压)/UNP($292.51)/GLD($328.78深熊TD12)均按兵不动，交棒15:30 ET尾盘执行窗验证收盘形态。",
+      "focus_tickers": [
+        "SPY",
+        "QQQ",
+        "AVGO",
+        "BLK",
+        "BRK.B",
+        "LLY",
+        "MCK",
+        "MSFT",
+        "CEG",
+        "V",
+        "ABBV",
+        "DIS",
+        "PG",
+        "CVX",
+        "UNP",
+        "GLD"
+      ],
+      "ticker_quotes": {
+        "SPY": {
+          "price": 737.66,
+          "chg_pct": -0.35
+        },
+        "QQQ": {
+          "price": 676.83,
+          "chg_pct": -0.59
+        },
+        "AVGO": {
+          "price": 399.79,
+          "chg_pct": 0.35
+        },
+        "BLK": {
+          "price": 1137.82,
+          "chg_pct": -0.37
+        },
+        "LLY": {
+          "price": 1348.51,
+          "chg_pct": -0.1
+        },
+        "MCK": {
+          "price": 1096.3,
+          "chg_pct": 0.31
+        },
+        "MSFT": {
+          "price": 464.64,
+          "chg_pct": -0.43
+        },
+        "CEG": {
+          "price": 274.63,
+          "chg_pct": -2.15
+        },
+        "V": {
+          "price": 447.1,
+          "chg_pct": -0.07
+        },
+        "ABBV": {
+          "price": 293.73,
+          "chg_pct": 0.38
+        },
+        "DIS": {
+          "price": 135.46,
+          "chg_pct": -0.59
+        },
+        "PG": {
+          "price": 175.8,
+          "chg_pct": -0.39
+        },
+        "CVX": {
+          "price": 212.5,
+          "chg_pct": 1.32
+        },
+        "UNP": {
+          "price": 292.44,
+          "chg_pct": 0.81
+        },
+        "GLD": {
+          "price": 328.79,
+          "chg_pct": -1.1
+        }
+      },
+      "decision": "纪律持仓观望(0新单)"
+    },
+    {
+      "timestamp_et": "2026-12-28T15:05:36-05:00",
+      "clock_et": "15:05 ET",
+      "date": "2026-12-28",
+      "session": "intraday_heartbeat",
+      "spy_price": 738.57,
+      "spy_chg_pct": -0.22,
+      "qqq_price": 677.79,
+      "qqq_chg_pct": -0.45,
+      "vix": 15.64,
+      "market_note": "轻量心跳检查：市场平稳(CALM, VIX=15.64, SPY=-0.22%)且未到下次深查窗口(2026-12-28T16:09:18-05:00)。",
+      "focus_tickers": [
+        "AVGO",
+        "BLK",
+        "BOXX",
+        "BRK.B",
+        "LLY",
+        "MCK"
+      ],
+      "ticker_quotes": {
+        "AVGO": {
+          "price": 401.03,
+          "chg_pct": 0.67
+        },
+        "BLK": {
+          "price": 1139.9,
+          "chg_pct": -0.19
+        },
+        "BOXX": {
+          "price": 119.59,
+          "chg_pct": 0.03
+        },
+        "LLY": {
+          "price": 1348.16,
+          "chg_pct": -0.12
+        },
+        "MCK": {
+          "price": 1095.73,
+          "chg_pct": 0.26
+        }
+      },
+      "decision": "维持原计划观望(跳过深扫)"
+    },
+    {
+      "timestamp_et": "2026-12-28T15:35:20-05:00",
+      "clock_et": "15:35 ET",
+      "date": "2026-12-28",
+      "session": "power_hour",
+      "spy_price": 738.82,
+      "spy_chg_pct": -0.19,
+      "qqq_price": 678.25,
+      "qqq_chg_pct": -0.38,
+      "vix": 15.55,
+      "market_note": "12-28 15:35 ET尾盘执行窗口深度审计(净值$1,006.96k，总权益28.62%/纯现金31.66%/BOXX 39.73%/AI因子7.69%，0风控告警，0笔新单)：【1. 宏观与流动性管道】VIX降至15.54(Contango 0.85)，10Y 5.04%/30Y 5.44%维持高位压制，USD/JPY 162.69；今日消化美国11月商品贸易逆差创纪录(-$162.7B)、对华AI芯片出口限制立法生效及ORCL/META/NVDA 5Y CDS创历史新高冲击。SPY探$734.78后拉40.8%下影收复至$738.84(-0.19%)，正完成第2日常规收盘站稳SMA200($737.40)与SMA50($737.95)确认；QQQ报$678.29(-0.37%, 60.4%下影)仍受制于SMA200($688.96)；广度RSP(-0.05%)跑赢SPY，XLP(+0.47%)/XLB(+0.31%)领涨、XLC(-0.86%)/XLY(-0.44%)承压。核心约束为圣诞后全市场极度缩量(SPY预计量比0.47x、个股普遍0.23x-0.38x)且叠加企业回购静默期、周三14:00 ET FOMC纪要与周四年末养老金再平衡，严守绝不追假突破纪律。【2. 6只核心持仓+BOXX全红稳健】全员高于SMA200、跑赢SHY且无任何25%红线或放量滞涨告警：AVGO($402.96, +1.15%, 浮盈+5.66%)无视芯片法案拉52%下影光头阳线但量比0.31x且TD 12/9临近$408-$414强压不追不减；MCK($1097.30, +0.41%, 浮盈+2.50%)稳居Model 4第1领军(RAM 1.286)距加仓4%间距($1114)尚早；BLK($1140.06, -0.17%, 60%下影, +2.35%)、MSFT($464.21, -0.52%, 47%下影稳守SMA200, +2.52%)、LLY($1347.68, -0.16%, 56%下影, +1.70%)、BRK.B($589.47, +0.28%, +1.01%)全部缩量抗跌。【3. 8只观察池与Auto-Tickers排雷】CEG($275.13, -1.97%)虽已核验12-22 8-K PJM全电厂清算，但今日收实体阴线(-1.42%, 下影仅24.4%)无止跌形态且下方$253.44缺口存在顶部岛形反转红警，坚决不接飞刀；V($447.17, -0.05%)冲$448.63留57.5%长上影且带顶背离(量比0.33x)；DIS($135.18, -0.80%)高开收阴拒于$136且带顶背离，未至$128-$133；PG($175.76)/ABBV($293.27, 66%上影)/CVX($212.99超+1y上限$211)/UNP($292.97待1-8 STB)/GLD($328.87熊市)均未触发预设箱体。Auto-Tickers大涨股ASML(+4.11%, $1399.86)核验近21日SEC零新件，但处于-30%熊市、GMMA空头且顶至4触下降线($1401)与$1299缺口岛形预警，连同TGT/CRM/UNH/JPM及高估KO/COST/AMGN/GILD一并剔除。结论：虽Model 4体制处BULL_OFFENSE(目标权益85%-100%)，但在0.23x-0.47x节假日缩量与周三FOMC纪要前拒绝低胜率强行出手，稳守6只浮盈核心与71.4%现金+BOXX防御垫等待高赔率触发。",
+      "focus_tickers": [
+        "SPY",
+        "QQQ",
+        "AVGO",
+        "BLK",
+        "BRK.B",
+        "LLY",
+        "MCK",
+        "MSFT",
+        "CEG",
+        "V",
+        "DIS",
+        "PG",
+        "ABBV",
+        "CVX",
+        "UNP",
+        "GLD",
+        "ASML"
+      ],
+      "ticker_quotes": {
+        "SPY": {
+          "price": 738.82,
+          "chg_pct": -0.19
+        },
+        "QQQ": {
+          "price": 678.25,
+          "chg_pct": -0.38
+        },
+        "AVGO": {
+          "price": 402.77,
+          "chg_pct": 1.1
+        },
+        "BLK": {
+          "price": 1139.61,
+          "chg_pct": -0.21
+        },
+        "LLY": {
+          "price": 1347.59,
+          "chg_pct": -0.16
+        },
+        "MCK": {
+          "price": 1097.84,
+          "chg_pct": 0.46
+        },
+        "MSFT": {
+          "price": 464.4,
+          "chg_pct": -0.48
+        },
+        "CEG": {
+          "price": 275.09,
+          "chg_pct": -1.98
+        },
+        "V": {
+          "price": 447.24,
+          "chg_pct": -0.04
+        },
+        "DIS": {
+          "price": 135.19,
+          "chg_pct": -0.79
+        },
+        "PG": {
+          "price": 175.75,
+          "chg_pct": -0.42
+        },
+        "ABBV": {
+          "price": 293.18,
+          "chg_pct": 0.19
+        },
+        "CVX": {
+          "price": 212.93,
+          "chg_pct": 1.53
+        },
+        "UNP": {
+          "price": 292.98,
+          "chg_pct": 0.99
+        },
+        "GLD": {
+          "price": 328.86,
+          "chg_pct": -1.08
+        },
+        "ASML": {
+          "price": 1398.61,
+          "chg_pct": 4.02
+        }
+      },
+      "decision": "纪律持仓观望(0新单，保留31.66%纯现金+39.73% BOXX)"
+    },
+    {
+      "timestamp_et": "2026-12-28T16:16:08-05:00",
+      "clock_et": "16:16 ET",
+      "date": "2026-12-28",
+      "session": "eod",
+      "spy_price": 738.58,
+      "spy_chg_pct": -0.22,
+      "qqq_price": 678.67,
+      "qqq_chg_pct": -0.32,
+      "vix": 15.46,
+      "market_note": "自动巡盘[eod]：净值$1,007,069(现金31.6%, AI因子7.7%)；监控[AVGO $404.12(+1.4%), BLK $1141.53(-0.0%), BOXX $119.58(+0.0%), LLY $1346.15(-0.3%), MCK $1098.50(+0.5%), MSFT $463.73(-0.6%)]；风控[风控指标正常]。",
+      "focus_tickers": [
+        "AVGO",
+        "BLK",
+        "BOXX",
+        "BRK.B",
+        "LLY",
+        "MCK",
+        "MSFT",
+        "ABBV",
+        "CEG",
+        "CVX"
+      ],
+      "ticker_quotes": {
+        "AVGO": {
+          "price": 404.12,
+          "chg_pct": 1.44
+        },
+        "BLK": {
+          "price": 1141.53,
+          "chg_pct": -0.04
+        },
+        "BOXX": {
+          "price": 119.58,
+          "chg_pct": 0.02
+        },
+        "LLY": {
+          "price": 1346.15,
+          "chg_pct": -0.27
+        },
+        "MCK": {
+          "price": 1098.5,
+          "chg_pct": 0.52
+        },
+        "MSFT": {
+          "price": 463.73,
+          "chg_pct": -0.62
+        },
+        "ABBV": {
+          "price": 293.21,
+          "chg_pct": 0.2
+        },
+        "CEG": {
+          "price": 275.06,
+          "chg_pct": -1.99
+        },
+        "CVX": {
+          "price": 213.22,
+          "chg_pct": 1.66
+        }
+      },
+      "decision": "观望/按计划跟踪"
+    }
+  ],
+  "equity_curve": [
+    {
+      "date": "2026-12-11",
+      "equity": 1000000.0,
+      "portfolio_index": 100.0,
+      "spy_index": 100.0,
+      "cash_pct": 100.0
+    },
+    {
+      "date": "2026-12-14",
+      "equity": 1000000.0,
+      "portfolio_index": 100.0,
+      "spy_index": 98.89,
+      "cash_pct": 100.0
+    },
+    {
+      "date": "2026-12-15",
+      "equity": 1000000.0,
+      "portfolio_index": 100.0,
+      "spy_index": 97.63,
+      "cash_pct": 100.0
+    },
+    {
+      "date": "2026-12-16",
+      "equity": 1000000.0,
+      "portfolio_index": 100.0,
+      "spy_index": 98.7,
+      "cash_pct": 100.0
+    },
+    {
+      "date": "2026-12-17",
+      "equity": 1000431.22,
+      "portfolio_index": 100.04,
+      "spy_index": 101.96,
+      "cash_pct": 92.61
+    },
+    {
+      "date": "2026-12-18",
+      "equity": 1000470.58,
+      "portfolio_index": 100.05,
+      "spy_index": 103.13,
+      "cash_pct": 88.67
+    },
+    {
+      "date": "2026-12-21",
+      "equity": 1002023.74,
+      "portfolio_index": 100.2,
+      "spy_index": 103.71,
+      "cash_pct": 84.86
+    },
+    {
+      "date": "2026-12-22",
+      "equity": 1001864.94,
+      "portfolio_index": 100.19,
+      "spy_index": 103.3,
+      "cash_pct": 31.81
+    },
+    {
+      "date": "2026-12-23",
+      "equity": 1004305.13,
+      "portfolio_index": 100.43,
+      "spy_index": 104.13,
+      "cash_pct": 31.74
+    },
+    {
+      "date": "2026-12-24",
+      "equity": 1005956.9,
+      "portfolio_index": 100.6,
+      "spy_index": 104.95,
+      "cash_pct": 31.68
+    },
+    {
+      "date": "2026-12-25",
+      "equity": 1006336.29,
+      "portfolio_index": 100.63,
+      "spy_index": 104.95,
+      "cash_pct": 31.67
+    },
+    {
+      "date": "2026-12-28",
+      "equity": 1007068.96,
+      "portfolio_index": 100.71,
+      "spy_index": 104.73,
+      "cash_pct": 31.65
+    }
+  ],
+  "trades": [
+    {
+      "trade_id": "a02e9b94-250",
+      "submitted_at_et": "2026-12-22T15:35:50-05:00",
+      "filled_at_et": "2026-12-22T15:35:50-05:00",
+      "date": "2026-12-22",
+      "symbol": "BRK.B",
+      "side": "buy",
+      "qty": 112.0,
+      "order_type": "limit",
+      "limit_price": 584.5,
+      "filled_avg_price": 583.88,
+      "status": "filled",
+      "notional": 65394.56,
+      "bucket": "core",
+      "tranche_tag": "T1",
+      "reason": "Route B Model 4第4领军股(RAM 1.008, 动量+15.8%/超低波15.7%)、0% AI零分红复利堡垒：FCF收益率4.23%/+1y EPS 90天+2.8%(近7天2上0下)/SEC近30天零利空/GMMA回踩买点+WVAD正扩张+OBV>20D；15:30尾盘确认站稳3触下降趋势线($581.65)与预设$582触发位(58%下影锤子阳线)，以6.5% T1轻仓(1R=1.0%)限价$584.50建仓，预留T2待回踩$533-$548或放量突破>$607",
+      "plan_summary": "止损 $495.00 | 目标 $628-$665 (投行高目标与Fib扩展减仓30%推保护) | 预期仓位 6.5% | 1R风险 1.00%",
+      "stop_loss_price": 495.0,
+      "initial_r_per_share": 89.5,
+      "trade_risk_pct": 1.0,
+      "tape_snapshot": "15:36 ET尾盘确认BRK.B站稳$582与3触下降趋势线($581.65)上方(58%下影锤子线)，按预设T1计划限价$584.50买入112股(6.5%, 1R=1.0%, 止损$495)",
+      "realized_pnl": null
+    },
+    {
+      "trade_id": "4e16cace-38c",
+      "submitted_at_et": "2026-12-22T10:10:11-05:00",
+      "filled_at_et": "2026-12-22T10:10:16-05:00",
+      "date": "2026-12-22",
+      "symbol": "MCK",
+      "side": "buy",
+      "qty": 62.0,
+      "order_type": "limit",
+      "limit_price": 1072.0,
+      "filled_avg_price": 1070.5761,
+      "status": "filled",
+      "notional": 66375.72,
+      "bucket": "core",
+      "tranche_tag": "T1",
+      "reason": "Route B Model 4全市场第1领军股(RAM 1.168)、0% AI正交医药分销龙头：+1y PE 20.4x/FCF 5.99%/+1y EPS 16上0下、12-03 8-K零雷，今逆SOXX(-6%)上涨+1.1%处GMMA趋势回撤买点区，以6.6%仓位(1R=1.24%)建T1底仓",
+      "plan_summary": "止损 $870.00 | 目标 $1175-$1255 (减仓30%推保护) / $1358+ | 预期仓位 6.6% | 1R风险 1.25%",
+      "stop_loss_price": 870.0,
+      "initial_r_per_share": 202.0,
+      "trade_risk_pct": 1.25,
+      "tape_snapshot": "12-22 10:10 ET：S.6088法案引发半导体暴跌(-6%)且消费者信心92.2爆冷，逆势买入0% AI正交#1动量龙头MCK 62股(限价$1072, 仓位6.6%, 止损$870, 1R=1.25%)",
+      "realized_pnl": null
+    },
+    {
+      "trade_id": "fe62736e-591",
+      "submitted_at_et": "2026-12-22T10:10:14-05:00",
+      "filled_at_et": "2026-12-22T10:10:14-05:00",
+      "date": "2026-12-22",
+      "symbol": "BOXX",
+      "side": "buy",
+      "qty": 3345.0,
+      "order_type": "limit",
+      "limit_price": 119.6,
+      "filled_avg_price": 119.53,
+      "status": "filled",
+      "notional": 399827.85,
+      "bucket": "cash_yield",
+      "tranche_tag": "T1",
+      "reason": "Route B闲置现金效率优化：买入MCK后纯现金仍高达78.4%，按策略将40%($400k)超额闲置现金停泊至零分红箱式期权国债ETF BOXX(1年纯净值+3.96%，完美规避Alpaca Paper不派发SGOV分红缺陷)，同时保留约38%纯现金应对明日PCE与后续股票建仓",
+      "plan_summary": "止损 $113.00 | 目标 闲置现金零分红净值复利停泊(年化~4%且保留38%纯现金弹药) | 预期仓位 40.0% | 1R风险 2.21%",
+      "stop_loss_price": 113.0,
+      "initial_r_per_share": 6.6,
+      "trade_risk_pct": 2.21,
+      "tape_snapshot": "12-22 10:10 ET：将40%超额闲置现金($400k, 3345股限价$119.60)停泊至零分红现金收益工具BOXX，消除零息拖累同时保留38%现金弹药",
+      "realized_pnl": null
+    },
+    {
+      "trade_id": "8fb36ae2-241",
+      "submitted_at_et": "2026-12-21T15:34:56-05:00",
+      "filled_at_et": "2026-12-21T15:34:57-05:00",
+      "date": "2026-12-21",
+      "symbol": "BLK",
+      "side": "buy",
+      "qty": 33.0,
+      "order_type": "limit",
+      "limit_price": 1116.0,
+      "filled_avg_price": 1113.85,
+      "status": "filled",
+      "notional": 36757.05,
+      "bucket": "core",
+      "tranche_tag": "T1",
+      "reason": "0% AI正交金融核心T1试探底仓：回踩SMA200($1075)/252D RVWAP($1070)后连涨4日，12-16(1.70x)与12-18(2.51x)放量收复BBI与4触颈线$1106-$1121且OBV领先创20日新高；市场受IBIT回撤与OCC稳定币新规(<0.5% AUM)错杀，+1y PE 17.3x低于常规底($1157)、FCF 4.92%、0y EPS近30天13上1下、卖方最低目标$1250、SEC近30天零利空；DEFENSIVE体制下以3.67%轻仓(1R风险0.69%)试探入场，止损$905(-18.7%)",
+      "plan_summary": "止损 $905.00 | 目标 $1232-$1250 (前高与卖方最低目标减仓30%推保护) | 预期仓位 3.7% | 1R风险 0.70%",
+      "stop_loss_price": 905.0,
+      "initial_r_per_share": 211.0,
+      "trade_risk_pct": 0.7,
+      "tape_snapshot": "15:35 ET尾盘执行BLK核心T1买单(33股限价$1116，仓位3.67%，1R风险0.69%，0% AI因子正交金融配置)",
+      "realized_pnl": null
+    },
+    {
+      "trade_id": "032c9113-489",
+      "submitted_at_et": "2026-12-18T15:35:21-05:00",
+      "filled_at_et": "2026-12-18T15:35:22-05:00",
+      "date": "2026-12-18",
+      "symbol": "MSFT",
+      "side": "buy",
+      "qty": 87.0,
+      "order_type": "market",
+      "limit_price": null,
+      "filled_avg_price": 452.8232,
+      "status": "filled",
+      "notional": 39395.62,
+      "bucket": "core",
+      "tranche_tag": "T1 3.9%核心试错仓",
+      "reason": "超大规模云堡垒龙头(+1y PE 18.7x/近30天25上3下/卖方最低$440均值$634.7/低CDS算力稀缺受益/12-09 8-K核验无雷)+12-16至12-18三日早晨之星止跌并收复SMA200($449.40)与BBI($447.15)+IGV+3.1%广度配合, 按0.94% 1R打3.9%轻仓试错, 止损$345严守25%红线, 保留88%+现金待回踩>=8%或右侧确认加码",
+      "plan_summary": "止损 $345.00 | 目标 570.0-634.0 | 预期仓位 3.9% | 1R风险 0.94%",
+      "stop_loss_price": 345.0,
+      "initial_r_per_share": 107.82,
+      "trade_risk_pct": 0.94,
+      "tape_snapshot": "12-18 15:35 ET四巫日尾盘确认MSFT回踩$441.78守稳+1y保守底($443)并强收复SMA200($449.40)贴近高点$453.75, 11/11板块普涨+IGV+3.12%, 按0.94% 1R建T1核心试错仓",
+      "realized_pnl": null
+    },
+    {
+      "trade_id": "d8eeec37-901",
+      "submitted_at_et": "2026-12-17T13:09:15-05:00",
+      "filled_at_et": "2026-12-17T13:09:16-05:00",
+      "date": "2026-12-17",
+      "symbol": "LLY",
+      "side": "buy",
+      "qty": 29.0,
+      "order_type": "market",
+      "limit_price": null,
+      "filled_avg_price": 1325.17,
+      "status": "filled",
+      "notional": 38429.93,
+      "bucket": "core",
+      "tranche_tag": "T1",
+      "reason": "医疗GLP-1正交非AI核心龙头(12-17 Foundayo获欧盟EC减重/T2D批文+12-07 8-K新增$300亿回购+$60亿余额+季度分红提15%/+1y PE 25.9x/PEG 1.19/+1y EPS 90天上修+8.0%); 今日借XLV防御资金外流缩量0.66x回踩T1支撑$1315.30收+$4.80阳体不追高，按0.54% 1R打3.8%轻仓试错与AVGO形成跨板块平衡，保留T2资金待$1147-$1253回踩",
+      "plan_summary": "止损 $1140.00 | 目标 1530.0 | 预期仓位 3.8% | 1R风险 0.54%",
+      "stop_loss_price": 1140.0,
+      "initial_r_per_share": 185.17,
+      "trade_risk_pct": 0.54,
+      "tape_snapshot": "",
+      "realized_pnl": null
+    },
+    {
+      "trade_id": "1319325f-ba9",
+      "submitted_at_et": "2026-12-17T12:16:01-05:00",
+      "filled_at_et": "2026-12-17T12:16:03-05:00",
+      "date": "2026-12-17",
+      "symbol": "AVGO",
+      "side": "buy",
+      "qty": 92.0,
+      "order_type": "market",
+      "limit_price": null,
+      "filled_avg_price": 381.3672,
+      "status": "filled",
+      "notional": 35085.78,
+      "bucket": "core",
+      "tranche_tag": "T1试仓",
+      "reason": "AI芯片真龙头(Q4 AI芯片+245%/FCF $13.34B/$200亿回购/+1y PE 12.4x)+12-16华尔街AI放贷重启+放量突破SMA200($367.91)与下降趋势线，按0.75% 1R先下场打3.5%轻仓试错，保留96%+现金择机回踩或FTD加码",
+      "plan_summary": "止损 $300.00 | 目标 480.0 | 预期仓位 3.5% | 1R风险 0.75%",
+      "stop_loss_price": 300.0,
+      "initial_r_per_share": 81.31,
+      "trade_risk_pct": 0.75,
+      "tape_snapshot": "",
+      "realized_pnl": null
+    }
+  ],
+  "policy_summary": {
+    "allowed_asset_classes": [
+      "us_equity",
+      "us_option"
+    ],
+    "long_only": true,
+    "cash_only": true,
+    "allow_leveraged_etf": false,
+    "allow_extended_hours": false,
+    "bucket_caps": {
+      "core": 0.15,
+      "swing": 0.12,
+      "venture": 0.02,
+      "hedge": 0.2,
+      "index_core": 0.35,
+      "cash_yield": 0.7
+    },
+    "venture_total_cap": 0.1,
+    "ai_factor_cap": 0.5,
+    "hard_stop_redline_pct": 0.25,
+    "swing_max_stop_pct": 0.1,
+    "max_risk_per_trade_pct": 0.02,
+    "default_risk_per_trade_pct": 0.0125,
+    "forbid_swing_averaging_down": true,
+    "max_watching_plans": 8,
+    "min_tranche_spacing_pct": 0.08,
+    "min_pyramid_spacing_pct": 0.04,
+    "distribution_day_window": 25,
+    "distribution_day_alert_threshold": 4,
+    "regime_equity_bands": {
+      "BULL_OFFENSE": [
+        85.0,
+        100.0
+      ],
+      "TRANSITION_BALANCED": [
+        60.0,
+        70.0
+      ],
+      "BEAR_SHIELD": [
+        25.0,
+        35.0
+      ]
+    },
+    "dynamic_cash_by_vix": {
+      "vix_lt_16": "5%-10%",
+      "vix_16_22": "15%-25%",
+      "vix_ge_22": "25%-40%",
+      "eps_recession": "50%-70%"
+    },
+    "options_policy": {
+      "enabled": true,
+      "tier": "TIER_A_PLUS",
+      "allowed_strategies": [
+        "covered_call",
+        "bull_call_debit",
+        "bear_call_credit",
+        "bull_put_credit",
+        "bear_put_debit"
+      ],
+      "forbid_naked_options": true,
+      "forbid_single_leg_directional": true,
+      "min_dte_open": 21,
+      "max_dte_open": 90,
+      "earnings_blackout_calendar_days": 14,
+      "single_spread_max_loss_pct": 0.015,
+      "total_options_max_loss_pct": 0.12,
+      "covered_call_max_delta": 0.4,
+      "take_profit_credit_pct": 0.55,
+      "take_profit_debit_pct": 0.65,
+      "stop_loss_debit_pct": 0.5
+    }
+  }
+}
